@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101018" />
+  <title>Diamond — Study</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span>Diamond <em>study</em></span>
+    </div>
+    <button class="btn primary" id="new-set-btn">+ New vault note</button>
+    <button class="btn" id="add-questions-btn">+ Add questions</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Obsidian topics</div>
+      <input type="text" id="topic-search" placeholder="Search vault notes…" aria-label="Search topics" />
+      <div id="sets-list" class="sets-list"></div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="empty-state" id="empty-state">
+        <h2>Select a note from your vault</h2>
+        <p>Notes live in Obsidian. Add PDFs and resources to a topic, then practice what you've learned.</p>
+        <button class="btn primary" id="empty-new-btn">+ New vault note</button>
+      </div>
+
+      <section id="set-panel" hidden>
+        <div class="set-head">
+          <h1 id="set-name"></h1>
+          <div class="set-stats" id="set-stats"></div>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button data-tab="study" class="active">Study</button>
+          <button data-tab="cards">Flashcards</button>
+          <button data-tab="notes">Notes</button>
+          <button data-tab="quiz">Quiz</button>
+          <button data-tab="tutor">Tutor</button>
+        </nav>
+
+        <div class="tab-pane" id="pane-study"></div>
+        <div class="tab-pane" id="pane-cards" hidden></div>
+        <div class="tab-pane" id="pane-notes" hidden></div>
+        <div class="tab-pane" id="pane-quiz" hidden></div>
+        <div class="tab-pane" id="pane-tutor" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

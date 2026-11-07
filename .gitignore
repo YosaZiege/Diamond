@@ -1,0 +1,4 @@
+.env
+
+# compiled server binary (built with `go build -o diamond .`)
+/diamond

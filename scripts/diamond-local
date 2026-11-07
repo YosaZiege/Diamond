@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# diamond-local — run Diamond locally against the DeepSeek API.
+# Use when away from home (no LAN access to 192.168.11.122).
+#
+# Usage:
+#   diamond-local                   # uses DIAMOND_LLM_KEY from env
+#   DIAMOND_LLM_KEY=sk-... diamond-local
+#
+# Neovim auto-detects the local server via DIAMOND_SERVER env var:
+#   DIAMOND_SERVER=http://localhost:7331 nvim
+# or just run:
+#   diamond-local && DIAMOND_SERVER=http://localhost:7331 nvim
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BINARY="$SCRIPT_DIR/../diamond"
+
+if [[ ! -x "$BINARY" ]]; then
+  echo "Binary not found at $BINARY, building..."
+  (cd "$SCRIPT_DIR/.." && go build -o diamond .)
+fi
+
+if [[ -z "${DIAMOND_LLM_KEY:-}" ]]; then
+  echo "Error: DIAMOND_LLM_KEY is not set."
+  echo "Export it or run: DIAMOND_LLM_KEY=sk-... diamond-local"
+  exit 1
+fi
+
+DATA_DIR="${DIAMOND_DATA_DIR:-$HOME/.local/share/diamond}"
+mkdir -p "$DATA_DIR"
+
+export DIAMOND_LLM_URL="${DIAMOND_LLM_URL:-https://api.deepseek.com}"
+export DIAMOND_MODEL="${DIAMOND_MODEL:-deepseek-chat}"
+export DIAMOND_PORT="${DIAMOND_PORT:-7331}"
+export DIAMOND_DATA_DIR="$DATA_DIR"
+
+echo "Diamond (local) → $DIAMOND_LLM_URL | model: $DIAMOND_MODEL | port: $DIAMOND_PORT"
+echo "Start Neovim with:  DIAMOND_SERVER=http://localhost:$DIAMOND_PORT nvim"
+echo ""
+
+exec "$BINARY"
